@@ -177,6 +177,32 @@ const LAYOUTS = [
   { ...stripBase, id: "cv-navy", group: "Camera Club Custom Strips", name: "Navy", desc: "Twin strip: 4 photos, printed twice",
     rows: 4, copies: 2, aspect: 1.3891, style: "frame",
     frame: { src: "frames/navy.png", w: 455, h: 1315, slots: [[21,24,413,297],[21,328,413,298],[21,632,414,298],[21,937,413,297]] } },
+
+  /* "Christmas Strips" group: from PHOTOSTRIP_DESIGNS.pdf, pages 4 and 5 (rotated upright, photo windows cut out) */
+  { ...stripBase, id: "cv-golden-snowflakes", group: "Christmas Strips", name: "Golden Snowflakes", desc: "Twin strip: 4 photos, printed twice",
+    rows: 4, copies: 2, aspect: 1.3762, style: "frame",
+    frame: { src: "frames/golden-snowflakes.webp", w: 455, h: 1316, textColor: "dark", slots: [[19,18,417,303],[19,322,417,303],[19,626,417,303],[18,930,419,304]] } },
+  { ...stripBase, id: "cv-candy-cane", group: "Christmas Strips", name: "Candy Cane", desc: "Twin strip: 4 photos, printed twice",
+    rows: 4, copies: 2, aspect: 1.3762, style: "frame",
+    frame: { src: "frames/candy-cane.webp", w: 455, h: 1316, textColor: "light", slots: [[19,21,417,303],[19,326,416,302],[19,630,416,302],[19,934,417,302]] } },
+  { ...stripBase, id: "cv-holiday-red", group: "Christmas Strips", name: "Holiday Red", desc: "Twin strip: 4 photos, printed twice",
+    rows: 4, copies: 2, aspect: 1.3762, style: "frame",
+    frame: { src: "frames/holiday-red.webp", w: 455, h: 1316, textColor: "light", slots: [[15,13,417,303],[15,317,416,302],[15,621,416,302],[15,925,417,302]] } },
+  { ...stripBase, id: "cv-evergreen", group: "Christmas Strips", name: "Evergreen", desc: "Twin strip: 4 photos, printed twice",
+    rows: 4, copies: 2, aspect: 1.3808, style: "frame",
+    frame: { src: "frames/evergreen.webp", w: 455, h: 1316, textColor: "light", slots: [[15,14,417,302],[15,318,416,303],[15,622,416,302],[15,926,416,302]] } },
+  { ...stripBase, id: "cv-pine-and-snow", group: "Christmas Strips", name: "Pine and Snow", desc: "Twin strip: 4 photos, printed twice",
+    rows: 4, copies: 2, aspect: 1.3808, style: "frame",
+    frame: { src: "frames/pine-and-snow.webp", w: 455, h: 1316, textColor: "light", slots: [[19,18,417,302],[18,321,417,304],[19,626,417,302],[19,930,417,303]] } },
+  { ...stripBase, id: "cv-gold-gifts", group: "Christmas Strips", name: "Gold Gifts", desc: "Twin strip: 4 photos, printed twice",
+    rows: 4, copies: 2, aspect: 1.3762, style: "frame",
+    frame: { src: "frames/gold-gifts.webp", w: 455, h: 1316, textColor: "dark", slots: [[19,21,417,303],[19,326,417,302],[19,630,416,302],[19,932,417,302]] } },
+  { ...stripBase, id: "cv-nordic-pastel", group: "Christmas Strips", name: "Nordic Pastel", desc: "Twin strip: 4 photos, printed twice",
+    rows: 4, copies: 2, aspect: 1.3808, style: "frame",
+    frame: { src: "frames/nordic-pastel.webp", w: 455, h: 1316, textColor: "dark", slots: [[18,25,417,302],[18,329,417,302],[18,634,417,302],[18,938,417,302]] } },
+  { ...stripBase, id: "cv-frosty-blue", group: "Christmas Strips", name: "Frosty Blue", desc: "Twin strip: 4 photos, printed twice",
+    rows: 4, copies: 2, aspect: 1.3808, style: "frame",
+    frame: { src: "frames/frosty-blue.webp", w: 455, h: 1316, textColor: "dark", slots: [[19,26,417,302],[19,330,417,302],[19,634,417,302],[19,938,417,302]] } },
 ];
 
 /* ---------- element references ---------- */
@@ -959,7 +985,7 @@ function drawFramePanel(ctx, L, g, ox, oy, setIdx, photos, f, preview) {
   ctx.save();
   ctx.textAlign = "left";
   ctx.textBaseline = "middle";
-  const dark = L.id === "cv-clean-white";
+  const dark = L.frame.textColor ? L.frame.textColor === "dark" : L.id === "cv-clean-white";
   ctx.fillStyle = dark ? CONFIG.strip.captionColor : "#ffffff";
   if (!dark) { ctx.shadowColor = "rgba(0, 0, 0, 0.6)"; ctx.shadowBlur = 6; ctx.shadowOffsetY = 1; }
   ctx.fillText(CONFIG.strip.caption, startX + (size ? size + gap : 0), midY + 1);
