@@ -16,7 +16,7 @@ const CONFIG = {
 
   pauseBetweenShotsMs: 1500,
 
-  // Camera Club logo, stamped on every strip. Turn it off in Settings.
+  // EMJB logo, stamped on every strip. Turn it off in Settings.
   // logo.src is a path or data: URI (the artifact build embeds it).
   logo: { src: "logo.png", show: true },
 
@@ -25,8 +25,7 @@ const CONFIG = {
     background: "#ffffff",
     captionColor: "#263238",
     dateColor: "#78909c",
-    caption: "#CCS.CameraClub",
-    subline: "Corpus Christi School",
+    caption: "EMJB Christmas Party 2026",
     showDate: true,
     barColors: ["#F7CAC9", "#92A8D1"],  // Pantone 2016: Rose Quartz to Serenity
   },
@@ -1031,7 +1030,15 @@ function drawPanel(ctx, L, g, ox, oy, setIdx, photos, f, preview) {
   ctx.textAlign = "center";
   ctx.textBaseline = "alphabetic";
   ctx.fillStyle = film ? "#f5f5f5" : c.captionColor;
-  ctx.font = `600 ${t.cap}px Montserrat, "Helvetica Neue", Arial, sans-serif`;
+  // shrink a long caption so it stays between the logo and the right padding
+  const capRoom = 2 * Math.min(cx - (ox + L.pad + (logoSize ? logoSize + 12 : 0)), ox + g.panelW - L.pad - cx);
+  let capSize = t.cap;
+  ctx.font = `600 ${capSize}px Montserrat, "Helvetica Neue", Arial, sans-serif`;
+  const capW = ctx.measureText(c.caption).width;
+  if (capW > capRoom) {
+    capSize = Math.floor(capSize * capRoom / capW);
+    ctx.font = `600 ${capSize}px Montserrat, "Helvetica Neue", Arial, sans-serif`;
+  }
   ctx.fillText(c.caption, cx, footerTop + t.capY);
 
   if (c.showDate) {
